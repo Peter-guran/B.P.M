@@ -1,0 +1,754 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Arizonia&display=swap');
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background-image: url('/Copilot_20260517_093306.png'); /* Se till att filnamnet matchar din bild exakt */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #d8e2dc; /* Fallback-färg medan bilden laddas */
+  font-family:'Oswald', sans-serif;
+  overflow-x:hidden;
+}
+
+/* =========================
+   PAGE WRAPPER
+========================= */
+
+.page-wrapper{
+  max-width:1000px;
+  margin:auto;
+  background: transparent; /* Ta bort bakgrunden här för att visa body-bilden */
+  box-shadow:
+    0 0 30px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.top-header{
+  background:
+    linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+    url("banner.jpg");
+
+  background-size:cover;
+  background-position:center;
+
+  padding:18px 20px 30px;
+}
+
+/* =========================
+   MENU BAR
+========================= */
+
+.menu-bar{
+  background: #fcf2f2; /* Renare Vintage Cream */
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  isolation: isolate; /* Skapar en staplingskontext så att linjen kan ligga bakom texten */
+  
+  /* Skapar de konkava (inåtvända) hörnen på menyn */
+  --mask-radius: 22px;
+  --m: radial-gradient(var(--mask-radius) at 0 0, #0000 99%, #000) top left / var(--mask-radius) var(--mask-radius) no-repeat,
+       radial-gradient(var(--mask-radius) at 100% 0, #0000 99%, #000) top right / var(--mask-radius) var(--mask-radius) no-repeat,
+       radial-gradient(var(--mask-radius) at 0 100%, #0000 99%, #000) bottom left / var(--mask-radius) var(--mask-radius) no-repeat,
+       radial-gradient(var(--mask-radius) at 100% 100%, #0000 99%, #000) bottom right / var(--mask-radius) var(--mask-radius) no-repeat,
+       linear-gradient(#000, #000) center / calc(100% - 2 * var(--mask-radius) + 1px) 100% no-repeat,
+       linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--mask-radius) + 1px) no-repeat;
+  -webkit-mask: var(--m);
+  mask: var(--m);
+
+  padding:0 40px;
+}
+
+.menu-bar::after {
+  content: "";
+  position: absolute;
+  inset: 8px; /* Avståndet från kanten till linjen */
+  pointer-events: none;
+  z-index: -1; /* Lägger linjen bakom loggan och länkarna */
+  
+  --inner-radius: calc(var(--mask-radius) - 8px); /* Matchar inset för perfekt parallell kurva */
+  --line-color: #bb9557;
+  
+  background: 
+    /* De 4 runda hörnen (bågarna) */
+    radial-gradient(circle at 0 0, transparent calc(var(--inner-radius) - 1px), var(--line-color) var(--inner-radius), transparent calc(var(--inner-radius) + 1px)) top left / var(--inner-radius) var(--inner-radius) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--inner-radius) - 1px), var(--line-color) var(--inner-radius), transparent calc(var(--inner-radius) + 1px)) top right / var(--inner-radius) var(--inner-radius) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--inner-radius) - 1px), var(--line-color) var(--inner-radius), transparent calc(var(--inner-radius) + 1px)) bottom left / var(--inner-radius) var(--inner-radius) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--inner-radius) - 1px), var(--line-color) var(--inner-radius), transparent calc(var(--inner-radius) + 1px)) bottom right / var(--inner-radius) var(--inner-radius) no-repeat,
+    /* De 4 raka linjerna */
+    linear-gradient(var(--line-color), var(--line-color)) top / calc(100% - 2 * var(--inner-radius)) 1px no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) bottom / calc(100% - 2 * var(--inner-radius)) 1px no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) left / 1px calc(100% - 2 * var(--inner-radius)) no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) right / 1px calc(100% - 2 * var(--inner-radius)) no-repeat;
+}
+
+/* =========================
+   LEFT + RIGHT NAV
+========================= */
+
+.nav-left,
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  flex: 1; /* Tvingar båda sidor att ta upp lika mycket plats */
+  width: 0; /* Förhindrar att lång text knuffar loggan ur mitten */
+}
+
+.nav-right{
+  justify-content: flex-end;
+}
+
+/* Flyttar specifikt den sista länken (Kontakt) lite extra åt höger */
+.nav-right a:last-child {
+  margin-left: 20px;
+}
+
+/* =========================
+   MENU LINKS
+========================= */
+
+.menu-bar a{
+  text-decoration:none;
+  color:#4b2417;
+  font-size:26px; 
+  font-family: 'Arizonia', cursive;
+  font-weight: 400;
+  
+  /* Återställer den "feta" effekten för skrivstilen i menyn */
+  -webkit-text-stroke: 0.6px #4b2417; 
+  text-shadow: 0.5px 0.5px 0px rgba(75, 36, 23, 0.3);
+  
+  letter-spacing: 1px; /* Ger lite extra luft mellan de nu tjockare bokstäverna */
+  white-space:nowrap;
+  /* Optimerad transition för bättre prestanda */
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.menu-bar a:hover{
+  color: #c1121f; /* Skiftar till rött vid hover */
+  text-shadow: 0 0 1px rgba(141, 74, 42, 0.2);
+  transform: scale(1.05);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+  font-size:64px;
+
+  line-height:1;
+
+  color: #c1121f; /* Kraftfull Rock n' Roll Röd */
+
+  font-family:'Bree Serif', serif;
+  font-weight: 700;
+
+  text-shadow:
+    1px 1px 0 #7a0b12,
+    2px 2px 0 #7a0b12,
+    3px 3px 0 #7a0b12,
+    4px 4px 10px rgba(0,0,0,0.5);
+
+  margin-top: 0;
+
+  padding:0 30px;
+
+  flex-shrink:0;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+
+  height:520px;
+
+  margin:18px;
+
+  border:3px solid #b38a4d;
+
+  outline:6px solid #73281f;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+    url("B.P.M.png"); /* Här ändrar du till din egen bildfil */
+
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(circle,
+    rgba(255,255,255,0.04),
+    rgba(0,0,0,0.25));
+}
+
+.hero-content{
+  position:absolute;
+
+  width:100%;
+  top:55px;
+
+  text-align:center;
+
+  padding:0 20px;
+
+  z-index:2;
+}
+
+/* =========================
+   HERO TEXT FRAME (NY)
+========================= */
+
+.hero-text-frame {
+  margin: 0 18px;
+  padding: 25px 20px;
+  background-image: url('/Copilot_20260517_093306.png');
+  border-radius: 20px;
+  border: 3px solid #b38a4d;
+  border-bottom: none; /* Binder ihop den med bilden under */
+  text-align: center;
+  /* Dubbelram-effekt som matchar postern */
+  outline: 2px solid #fcf2f2;
+  outline-offset: -8px;
+  color:#eee;
+}
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.hero h1{
+  color: #c1121f; /* Rock n' Roll röd för att synas mot krämvitt */
+  font-size: 32px;
+  line-height:1.1;
+  margin-bottom: 5px;
+  font-family: 'Bree Serif', serif;
+}
+
+.hero h2{
+  color: #4b2417;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.cta-btn{
+  display:inline-block;
+  margin-top:370px;
+  background: #ffb703; /* Electric Gold/Amber - drar blicken till sig direkt */
+  color: #121212; /* Svart text på knappen för maximal läsbarhet */
+  text-decoration:none;
+  padding:18px 42px;
+  font-size:32px;
+  font-weight:700;
+  position: relative;
+
+  /* Diskret 3D-effekt på knappens text */
+  text-shadow:
+    1px 1px 0 rgba(0,0,0,0.1),
+    2px 2px 0 rgba(0,0,0,0.1),
+    3px 3px 5px rgba(0,0,0,0.2);
+
+  /* Skapar biljett-formen med inåtvända hörn för att matcha menyn */
+  --btn-radius: 15px;
+  --btn-mask: 
+       radial-gradient(var(--btn-radius) at 0 0, #0000 99%, #000) top left / var(--btn-radius) var(--btn-radius) no-repeat,
+       radial-gradient(var(--btn-radius) at 100% 0, #0000 99%, #000) top right / var(--btn-radius) var(--btn-radius) no-repeat,
+       radial-gradient(var(--btn-radius) at 0 100%, #0000 99%, #000) bottom left / var(--btn-radius) var(--btn-radius) no-repeat,
+       radial-gradient(var(--btn-radius) at 100% 100%, #0000 99%, #000) bottom right / var(--btn-radius) var(--btn-radius) no-repeat,
+       linear-gradient(#000, #000) center / calc(100% - 2 * var(--btn-radius) + 1px) 100% no-repeat,
+       linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--btn-radius) + 1px) no-repeat;
+  -webkit-mask: var(--btn-mask);
+  mask: var(--btn-mask);
+
+  /* Mask klipper box-shadow, så vi använder filter för skuggan istället */
+  filter: drop-shadow(0 8px 15px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  --line-radius: calc(var(--btn-radius) - 6px);
+  --line-color: #121212; /* Svart linje inuti guldknappen */
+  background: 
+    radial-gradient(circle at 0 0, transparent calc(var(--line-radius) - 1.5px), var(--line-color) var(--line-radius), transparent calc(var(--line-radius) + 1.5px)) top left / var(--line-radius) var(--line-radius) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--line-radius) - 1.5px), var(--line-color) var(--line-radius), transparent calc(var(--line-radius) + 1.5px)) top right / var(--line-radius) var(--line-radius) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--line-radius) - 1.5px), var(--line-color) var(--line-radius), transparent calc(var(--line-radius) + 1.5px)) bottom left / var(--line-radius) var(--line-radius) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--line-radius) - 1.5px), var(--line-color) var(--line-radius), transparent calc(var(--line-radius) + 1.5px)) bottom right / var(--line-radius) var(--line-radius) no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) top / calc(100% - 2 * var(--line-radius)) 2px no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) bottom / calc(100% - 2 * var(--line-radius)) 2px no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) left / 2px calc(100% - 2 * var(--line-radius)) no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) right / 2px calc(100% - 2 * var(--line-radius)) no-repeat;
+}
+
+.cta-btn:hover{
+  transform: translateY(-4px); /* Lite mer lyft för bättre 3D-känsla */
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:30px;
+  padding:30px;
+  
+  /* Lägg till den ljusa bakgrunden här istället så texten går att läsa */
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.content-box h3{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px; /* Detta skapar mellanrummet mellan texten och linjerna */
+  color: #c1121f; /* Röda rubriker för att poppa mot det vita */
+  font-size:28px;
+  margin-bottom:18px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.content-box h3::before,
+.content-box h3::after{
+  content:"";
+  width: 40px; /* Längden på markeringen */
+  height: 6px; /* Höjd för att rymma två parallella linjer */
+  border-top: 2px solid #c4a064;
+  border-bottom: 2px solid #c4a064;
+  flex-shrink: 0; /* Förhindrar att linjen trycks ihop */
+}
+
+/* =========================
+   GIG LIST
+========================= */
+
+.gig-list{
+  background: #fdfaf2; /* Ljus krämig bakgrund för listan */
+  border: 2px solid #ffb703; /* Guldram */
+  color: #333;
+
+  max-height:240px;
+
+  overflow-y:auto;
+}
+
+.gig-item{
+  display:flex;
+
+  padding:12px 10px;
+
+  border-bottom:1px solid #cfb797;
+
+  align-items:center;
+}
+
+.gig-item span{
+  width:90px;
+
+  color:#612517;
+
+  font-weight:700;
+}
+
+.gig-item p{
+  font-size:18px;
+}
+
+/* =========================
+   CENTER TEXT
+========================= */
+
+.center-box p{
+  text-align:center;
+
+  font-size:28px;
+  line-height:1.4;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:12px;
+}
+
+.thumb{
+  height:90px;
+
+  border:3px solid #6d2619;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+    url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200&auto=format&fit=crop");
+
+  background-size:cover;
+  background-position:center;
+
+  position:relative;
+}
+
+.play::after{
+  content:"▶";
+
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%, -50%);
+
+  color:white;
+
+  font-size:34px;
+
+  text-shadow:
+    0 0 10px rgba(0,0,0,0.8);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+  text-align:center;
+
+  padding:25px 20px;
+  border-top:2px solid #bb9557;
+  color:#3f2417;
+  
+  /* Matcha innehållets bakgrund */
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.footer p{
+  font-size:22px;
+
+  margin-bottom:8px;
+}
+
+.footer span{
+  font-size:16px;
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media(max-width:900px){
+
+  .content{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    height:450px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero h2{
+    font-size:28px;
+  }
+
+  .cta-btn{
+    margin-top:170px;
+    font-size:24px;
+  }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media(max-width:650px){
+
+  .top-header{
+    padding:15px 10px 20px;
+  }
+
+  .menu-bar{
+    flex-direction:column;
+
+    padding:
+      20px
+      15px
+      25px;
+
+    gap:20px;
+  }
+
+  .nav-left,
+  .nav-right{
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+
+  .logo{
+    order:-1;
+    font-size:58px;
+    margin-top:0;
+    padding:0;
+  }
+
+  .menu-bar a{
+    font-size:18px;
+  }
+
+  .hero{
+    height:420px;
+    margin:10px;
+  }
+
+  .hero-content{
+    top:40px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .hero h2{
+    font-size:20px;
+  }
+
+  .cta-btn{
+    margin-top:140px;
+
+    font-size:20px;
+
+    padding:14px 24px;
+  }
+
+  .content{
+    padding:20px;
+    gap:40px;
+  }
+
+  .content-box h3{
+    font-size:34px;
+  }
+
+  .center-box p{
+    font-size:22px;
+  }
+
+  .footer p{
+    font-size:16px;
+    line-height:1.5;
+  }
+}
+
+/* ==================================================
+   LICENSE PLATE DESIGN (OM OSS)
+================================================== */
+
+.about-section {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.license-plate {
+  width: 100%;
+  max-width: 750px;
+  min-height: 380px;
+  background-color: #4b2417;
+  border: 12px solid #222;
+  border-radius: 25px;
+  position: relative;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  /* 3D-effekt: skugga under och inuti för att se ut som pressad plåt */
+  box-shadow: 
+    inset 0 0 15px rgba(0,0,0,0.2),
+    5px 15px 30px rgba(0,0,0,0.5);
+}
+
+/* Den inre pressade ramen på plåten */
+.license-plate::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid rgba(0,0,0,0.15);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* Monteringshålen */
+.plate-hole {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  /* Metallisk gradient för skruvhuvudet */
+  background: radial-gradient(circle at 30% 30%, #eee 0%, #999 100%); 
+  border-radius: 50%;
+  /* Skugga under skruven för 3D-effekt */
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.6); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-hole::after {
+  content: "";
+  width: 12px;
+  height: 2px;
+  background: rgba(0, 0.2, 0.2, 0.4); /* Skruvspåret */
+  transform: rotate(45deg); /* Gör spåret lite snett för realism */
+  border-radius: 1px;
+}
+
+.plate-hole.tl { top: 25px; left: 25px; }
+.plate-hole.tr { top: 25px; right: 25px; }
+.plate-hole.bl { bottom: 25px; left: 25px; }
+.plate-hole.br { bottom: 25px; right: 25px; }
+
+.plate-content {
+  color: #d8cfcf;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   GIG POSTER DESIGN (GIGS)
+================================================== */
+
+.poster-section {
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gig-poster {
+  background-color: #f4edd1; /* Klassisk "aged paper" färg */
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  width: 100%;
+  max-width: 650px;
+  padding: 20px;
+  border: 4px solid #2b1d1a;
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.2); /* "Hard" shadow för retro-look */
+}
+
+.poster-inner {
+  border: 2px solid #2b1d1a;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.poster-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  letter-spacing: 4px;
+  color: #2b1d1a;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.poster-band-name {
+  font-family: 'Bree Serif', serif;
+  font-size: 80px;
+  color: #c1121f;
+  line-height: 0.9;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.poster-divider {
+  width: 100%;
+  height: 4px;
+  background: #2b1d1a;
+  margin-bottom: 30px;
+}
+
+.poster-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.poster-table td {
+  padding: 15px 0;
+  font-family: 'Oswald', sans-serif;
+  color: #2b1d1a;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.poster-table .date {
+  font-weight: 700;
+  color: #c1121f;
+  width: 120px;
+}
+
+.poster-table .time {
+  text-align: right;
+  width: 80px;
+  font-style: italic;
+}
+
+.poster-footer {
+  margin-top: 40px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  color: #2b1d1a;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+}
